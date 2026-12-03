@@ -30,12 +30,13 @@ enabling them is the pipeline's (the framework_app stack in tofu-providers). Lau
    repository root, so the server sits in its `client/` directory. No TypeScript or source
    maps ship.
 4. **Place** (`ship.sh`). Checks it can reach the guest over ssh first (15 s timeout) and
-   stops with prod untouched if it can't, then rsyncs each bundle into place, keeping the
-   one before as `<dir>.previous`. `/etc/zephyreader/*.env` belongs to the infra pipeline
-   and is never touched. Then it try-restarts each unit (the server migrates the database
-   at boot), and fails the run if an enabled unit isn't running afterwards; a unit not yet
-   enabled is only placed. Launch adds a health check per part, restoring the previous
-   bundle when it does not answer.
+   stops with prod untouched if it can't, then rsyncs each bundle into place (a stalled
+   transfer fails in two minutes), keeping the one before as `<dir>.previous` by hard links.
+   `/etc/zephyreader/*.env` belongs to the infra pipeline and is never touched. Then it
+   try-restarts each unit (the server migrates the database at boot, and loads a changed
+   `server.env`). Every enabled unit must be running, the client's `/healthz` must answer
+   and the server must offer the `authentik` sign-in; otherwise both parts go back from
+   `.previous`, are restarted, and the run fails. A unit not yet enabled is only placed.
 
 A failure in any build step stops the run before anything reaches the guest.
 

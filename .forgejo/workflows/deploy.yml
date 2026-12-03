@@ -25,7 +25,9 @@ jobs:
     container:
       # node:24-trixie: Node 24 on Debian 13, the CT's release (the image Cule's deploy pins).
       image: docker.io/library/node@sha256:611b2e34ec1dd43a7bd4a334f146be7b0b51e8827acb86f94ca4c078cc53bba5
-    timeout-minutes: 60
+    # 90: the client's pnpm install on this runner has run slow (2026-12-03, run 58); ship.sh's
+    # own bounds (ssh ServerAlive, rsync --timeout) keep a stalled placement from using it up.
+    timeout-minutes: 90
     env:
       UV_VERSION: 0.11.16
       PNPM_VERSION: 11.1.1
