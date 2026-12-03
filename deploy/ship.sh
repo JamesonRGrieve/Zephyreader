@@ -7,7 +7,8 @@
 # option as zephyrex authentik for now"). Per part: place the bundle, keeping what was there as
 # <dir>.previous; try-restart the units, which starts nothing that is stopped (the pipeline owns
 # enabling them, framework_app_enabled); check every enabled unit comes up, the client's /healthz
-# answers and the server offers the `authentik` sign-in; on a failure, put both parts back from
+# answers, the server offers the `authentik` sign-in and starting one reaches the IdP; mark the
+# parts that passed; on a failure, put both parts back from
 # .previous, restart, and fail the deploy (SOP: Zephyrex Framework SaaS Launch; the same shape as
 # Practice Interview's 6714f39).
 #
@@ -50,11 +51,18 @@ remote() { ssh "${ssh_opts[@]}" "$target" "$@"; }
 sync() { rsync -a --delete --timeout=120 --info=stats1 -e "ssh ${ssh_opts[*]}" "$1/" "$target:$2/"; }
 
 # Place one part. What was there is kept as <dir>.previous by hard links (cp -al: metadata only,
-# quick on the guest's pool), which rsync's write-then-rename leaves untouched.
+# quick on the guest's pool), which rsync's write-then-rename leaves untouched. Only a tree that
+# passed a deploy (marked <dir>/.deployed) replaces a .previous that did: a half-placed tree left
+# by a failed run never becomes the rollback (SOP 22071 step 7; Practice Interview lost its last
+# good server bundle that way). An unmarked .previous (from before the marker) may be replaced.
 place() {
   local bundle=$1 dir=$2
-  say "$dir: keeping the current bundle as $dir.previous"
-  remote "if [ -d $dir ]; then rm -rf $dir.previous && cp -al $dir $dir.previous; fi"
+  if remote "[ -d $dir ] && { [ -f $dir/.deployed ] || [ ! -f $dir.previous/.deployed ]; }"; then
+    say "$dir: keeping the current bundle as $dir.previous"
+    remote "rm -rf $dir.previous && cp -al $dir $dir.previous"
+  else
+    say "$dir: the current bundle never passed a deploy; $dir.previous stays as it is"
+  fi
   say "$dir: placing"
   sync "$bundle" "$dir"
   say "$dir: placed"
@@ -78,7 +86,7 @@ healthy() {
       continue
     fi
     state=unknown
-    for _ in $(seq 1 30); do
+    for _ in $(seq 1 60); do
       state=$(remote "systemctl is-active $unit" || true)
       [ "$state" = active ] && break
       sleep 2
@@ -90,23 +98,37 @@ healthy() {
     say "$unit: running"
   done
   if remote "systemctl is-enabled --quiet zephyreader-client"; then
-    # Through the client on the guest's own address, as the edge reaches it: the providers list
-    # (the server migrates at boot, so it gets a minute), then the health route.
-    local origin="http://$ZEPHYREADER_DEPLOY_HOST" providers=''
-    for _ in $(seq 1 30); do
-      providers=$(remote "curl -fsS --max-time 5 $origin/api/v1/auth/oauth/providers" || true)
-      case $providers in *'"authentik"'*) break ;; esac
-      sleep 2
-    done
+    # Through the client on the guest's own address, as the edge reaches it. The client's /healthz
+    # answers long before the server does, so it proves nothing about the API: the server gets up
+    # to 8 minutes to serve the providers list (a framework server on backup took about 3 minutes
+    # from unit start, migrations and seeding; SOP 22071 step 7).
+    local origin="http://$ZEPHYREADER_DEPLOY_HOST" providers='' authorize=''
     if ! remote "curl -fsS -o /dev/null --max-time 5 $origin/healthz"; then
       say "the client's /healthz does not answer" >&2
       return 1
     fi
+    for _ in $(seq 1 96); do
+      providers=$(remote "curl -fsS --max-time 5 $origin/api/v1/auth/oauth/providers" || true)
+      case $providers in *'"authentik"'*) break ;; esac
+      sleep 5
+    done
     case $providers in
       *'"authentik"'*) say "sign-in: the server offers authentik" ;;
       *) say "sign-in: the server does not offer authentik (providers: ${providers:-no answer})" >&2; return 1 ;;
     esac
+    # Only starting a sign-in reaches the IdP: the providers list names authentik even when the
+    # server's SSRF guard refuses auth.zephyrex.ca (EGRESS_ALLOWED_HOSTS; SOP 22071 step 3).
+    authorize=$(remote "curl -sS --max-time 15 -H 'Content-Type: application/json' -d '{\"provider\":\"authentik\"}' $origin/api/v1/auth/oauth/authorize" || true)
+    case $authorize in
+      *'"authorize_url"'*'"https://'*) say "sign-in: authorize answers with the IdP's https URL" ;;
+      *) say "sign-in: authorize does not reach the IdP (${authorize:-no answer})" >&2; return 1 ;;
+    esac
   fi
+}
+
+# A part that passed every check is marked, so it may become the next .previous.
+mark() {
+  remote "touch $root/server/.deployed $root/client/.deployed"
 }
 
 place "$server" "$root/server"
@@ -114,6 +136,7 @@ place "$client" "$root/client"
 say "restarting"
 restart
 if healthy; then
+  mark
   say "deployed"
   exit 0
 fi

@@ -34,9 +34,13 @@ enabling them is the pipeline's (the framework_app stack in tofu-providers). Lau
    transfer fails in two minutes), keeping the one before as `<dir>.previous` by hard links.
    `/etc/zephyreader/*.env` belongs to the infra pipeline and is never touched. Then it
    try-restarts each unit (the server migrates the database at boot, and loads a changed
-   `server.env`). Every enabled unit must be running, the client's `/healthz` must answer
-   and the server must offer the `authentik` sign-in; otherwise both parts go back from
-   `.previous`, are restarted, and the run fails. A unit not yet enabled is only placed.
+   `server.env`). Every enabled unit must be running, the client's `/healthz` must answer,
+   the server must offer the `authentik` sign-in (it gets up to 8 minutes to start), and
+   starting a sign-in must answer with the IdP's `https` URL (which only works once
+   `EGRESS_ALLOWED_HOSTS` lets the server reach `auth.zephyrex.ca`). Otherwise both parts
+   go back from `.previous`, are restarted, and the run fails. A part that passed is marked
+   `.deployed`, and only a marked tree replaces a marked `.previous`. A unit not yet enabled
+   is only placed.
 
 A failure in any build step stops the run before anything reaches the guest.
 
