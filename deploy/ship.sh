@@ -102,8 +102,14 @@ healthy() {
     # answers long before the server does, so it proves nothing about the API: the server gets up
     # to 8 minutes to serve the providers list (a framework server on backup took about 3 minutes
     # from unit start, migrations and seeding; SOP 22071 step 7).
-    local origin="http://$ZEPHYREADER_DEPLOY_HOST" providers='' authorize=''
-    if ! remote "curl -fsS -o /dev/null --max-time 5 $origin/healthz"; then
+    # The unit is active as soon as next starts, a few seconds before it listens on :80
+    # (run 67, 2026-12-09: refused at once after both restarts), so /healthz gets 2 minutes.
+    local origin="http://$ZEPHYREADER_DEPLOY_HOST" providers='' authorize='' up=no
+    for _ in $(seq 1 60); do
+      if remote "curl -fsS -o /dev/null --max-time 5 $origin/healthz" 2>/dev/null; then up=yes; break; fi
+      sleep 2
+    done
+    if [ "$up" != yes ]; then
       say "the client's /healthz does not answer" >&2
       return 1
     fi
