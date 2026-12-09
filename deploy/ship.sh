@@ -102,7 +102,7 @@ healthy() {
     # answers long before the server does, so it proves nothing about the API: the server gets up
     # to 8 minutes to serve the providers list (a framework server on backup took about 3 minutes
     # from unit start, migrations and seeding; SOP 22071 step 7).
-    # The unit is active as soon as next starts, a few seconds before it listens on :80
+    # The unit is active as soon as next starts, before it listens on :80 (gap not measured)
     # (run 67, 2026-12-09: refused at once after both restarts), so /healthz gets 2 minutes.
     local origin="http://$ZEPHYREADER_DEPLOY_HOST" providers='' authorize='' up=no
     for _ in $(seq 1 60); do
