@@ -1,11 +1,13 @@
 # Deploying Zephyreader
 
 The SaaS edition deploys itself: every push to `main` on git.zephyrex.dev runs
-`.forgejo/workflows/deploy.yml` on a Zephyrex Forgejo runner of the `normal` tier (a fresh
-container per job). It builds the server and the client from this repository, plus the
-framework repositories at pinned commits, and puts them on `prod-zephyreader`. You can also
-start a run by hand (workflow_dispatch). The repository's home is git.zephyrex.dev, and it
-push-mirrors to GitHub.
+`.forgejo/workflows/deploy.yml` on the `deploy` runner (prod-forgejo-runner-backup, the one
+runner with SSH to the PUB_SITES guests; a fresh container per job). That file only calls the
+shared Zephyrex deploy workflow, `Zephyrex/deploy-actions`, pinned by tag (operator,
+2026-12-04: no deploy script in the app repo). It builds the server and the client with this
+directory's scripts, plus the framework repositories at pinned commits, and puts them on
+`prod-zephyreader`. You can also start a run by hand (workflow_dispatch). The repository's home
+is git.zephyrex.dev, and it push-mirrors to GitHub.
 
 **Internal only.** Push to deploy, with the domain on the internal HAProxy and the public route
 staged for a one-click go-live (operator, 2026-11-24). Nothing is public until the network
@@ -29,18 +31,14 @@ enabling them is the pipeline's (the framework_app stack in tofu-providers). Lau
    standalone server with the settings in `deploy.env`. The output is traced from the
    repository root, so the server sits in its `client/` directory. No TypeScript or source
    maps ship.
-4. **Place** (`ship.sh`). Checks it can reach the guest over ssh first (15 s timeout) and
-   stops with prod untouched if it can't, then rsyncs each bundle into place (a stalled
-   transfer fails in two minutes), keeping the one before as `<dir>.previous` by hard links.
-   `/etc/zephyreader/*.env` belongs to the infra pipeline and is never touched. Then it
-   try-restarts each unit (the server migrates the database at boot, and loads a changed
-   `server.env`). Every enabled unit must be running, the client's `/healthz` must answer,
-   the server must offer the `authentik` sign-in (it gets up to 8 minutes to start), and
-   starting a sign-in must answer with the IdP's `https` URL (which only works once
-   `EGRESS_ALLOWED_HOSTS` lets the server reach `auth.zephyrex.ca`). Otherwise both parts
-   go back from `.previous`, are restarted, and the run fails. A part that passed is marked
-   `.deployed`, and only a marked tree replaces a marked `.previous`. A unit not yet enabled
-   is only placed.
+4. **Place** (deploy-actions' `ship.sh`, at the tag `deploy.yml` pins). It places each bundle
+   on the guest, keeping the last part that passed as `<dir>.previous`, try-restarts the
+   units (which also loads a changed `server.env`), then checks every enabled unit runs,
+   the client's `/healthz` answers on `/etc/zephyreader/client.env`'s `PORT` (6969, the
+   edge's member port), the server offers the `authentik` sign-in within 8 minutes, and a
+   sign-in starts with the IdP's `https` URL. Otherwise it puts the parts back and fails the
+   run. `/etc/zephyreader/*.env` belongs to the infra pipeline and is never touched. Its
+   README has the detail; a deploy fix goes there, never here.
 
 A failure in any build step stops the run before anything reaches the guest.
 

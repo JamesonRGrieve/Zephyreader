@@ -1,10 +1,10 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-# Builds Zephyreader from main and places it on prod-zephyreader. Every step runs in a fresh
-# container from the pinned image; the runner host provides nothing but podman. The framework
-# repositories come from GitHub at the commits deploy/frameworks.env pins.
-# Push to deploy (operator, 2026-11-24): deploy/ship.sh places the bundles and try-restarts the units,
-# which starts nothing the pipeline has not enabled; internal only until the pre-launch network
-# security audit passes (operator, 2026-11-04).
+# Builds Zephyreader from main and places it on prod-zephyreader through the shared Zephyrex
+# deploy workflow, Zephyrex/deploy-actions, pinned by tag (operator, 2026-12-04: a deploy script
+# doesn't belong in the app repo). It builds from this repo's own deploy/ scripts (the framework
+# fetch at deploy/frameworks.env's pins, the server, the client with deploy/deploy.env), places
+# the bundles, try-restarts the units, checks /healthz on client.env's PORT, the authentik
+# sign-in and an https authorize URL, and rolls back on failure. See its README.
 name: Deploy
 
 on:
@@ -18,53 +18,17 @@ concurrency:
 
 jobs:
   deploy:
-    # The one runner allowed to deploy (operator, 2026-11-24): `deploy`, on prod-forgejo-runner-backup
-    # only, which alone has SSH to the PUB_SITES guests. The size-tier runners (CORP_CICD) can't
-    # reach prod-zephyreader, so a deploy there built and then timed out shipping (run #2).
+    # Required beside `uses:`: the forge offers a calling job to a runner by the caller's own
+    # label. `deploy` is prod-forgejo-runner-backup, the one runner allowed to deploy
+    # (operator, 2026-11-24) and the only one with SSH to the PUB_SITES guests.
     runs-on: deploy
-    container:
-      # node:24-trixie: Node 24 on Debian 13, the CT's release (the image Cule's deploy pins).
-      image: docker.io/library/node@sha256:611b2e34ec1dd43a7bd4a334f146be7b0b51e8827acb86f94ca4c078cc53bba5
-    # 90: the client's pnpm install on this runner has run slow (2026-12-03, run 58); ship.sh's
-    # own bounds (ssh ServerAlive, rsync --timeout) keep a stalled placement from using it up.
-    timeout-minutes: 90
-    env:
-      UV_VERSION: 0.11.16
-      PNPM_VERSION: 11.1.1
-      WORKSPACE_ROOT: /tmp/zephyreader-build
-      NODE_OPTIONS: --dns-result-order=ipv4first
-    steps:
-      - name: Check out Zephyreader
-        uses: https://code.forgejo.org/actions/checkout@v4
-
-      # The runner network may have no IPv6 egress, while Debian's mirrors and npm answer AAAA
-      # first: apt is told to use IPv4, and Node to prefer it.
-      - name: Install the toolchain
-        run: |
-          echo 'Acquire::ForceIPv4 "true";' > /etc/apt/apt.conf.d/99force-ipv4
-          apt-get update -qq
-          apt-get install -y -qq --no-install-recommends rsync openssh-client curl ca-certificates git >/dev/null
-          npm install -g "pnpm@${PNPM_VERSION}" >/dev/null
-          curl -LsSf --ipv4 "https://astral.sh/uv/${UV_VERSION}/install.sh" | env UV_INSTALL_DIR=/usr/local/bin sh
-
-      - name: Fetch the frameworks
-        run: deploy/fetch-frameworks.sh "$WORKSPACE_ROOT"
-
-      - name: Build the server
-        run: deploy/build-server.sh "$WORKSPACE_ROOT" "$WORKSPACE_ROOT/out/server"
-
-      - name: Build the client
-        run: |
-          set -a
-          . deploy/deploy.env
-          set +a
-          deploy/build-client.sh "$WORKSPACE_ROOT" "$WORKSPACE_ROOT/out/client"
-
-      - name: Place on prod-zephyreader
-        env:
-          # The key is the one secret; where to deploy and the pinned host key are variables.
-          ZEPHYREADER_DEPLOY_KEY: ${{ secrets.ZEPHYREADER_DEPLOY_KEY }}
-          ZEPHYREADER_DEPLOY_KNOWN_HOSTS: ${{ vars.ZEPHYREADER_DEPLOY_KNOWN_HOSTS }}
-          ZEPHYREADER_DEPLOY_HOST: ${{ vars.ZEPHYREADER_DEPLOY_HOST }}
-          ZEPHYREADER_DEPLOY_USER: ${{ vars.ZEPHYREADER_DEPLOY_USER }}
-        run: deploy/ship.sh "$WORKSPACE_ROOT/out/server" "$WORKSPACE_ROOT/out/client"
+    uses: Zephyrex/deploy-actions/.forgejo/workflows/deploy.yml@v1.0.0
+    with:
+      app: zephyreader
+      deploy_host: ${{ vars.ZEPHYREADER_DEPLOY_HOST }}
+      deploy_user: ${{ vars.ZEPHYREADER_DEPLOY_USER }}
+      known_hosts: ${{ vars.ZEPHYREADER_DEPLOY_KNOWN_HOSTS }}
+      actions_ref: v1.0.0
+    secrets:
+      deploy_key: ${{ secrets.ZEPHYREADER_DEPLOY_KEY }}
+      actions_key: ${{ secrets.DEPLOY_ACTIONS_KEY }}
