@@ -57,7 +57,8 @@ export async function PUT(request: NextRequest): Promise<NextResponse> {
  * DELETE /v1/user (server-framework parity, with its privacy extension's erasure): the caller's
  * account goes, and with it everything it holds here (scripts, folders, prompter settings; its
  * sessions and Google link cascade). Held to `If-Match` like a save: 428 without one, 412 when
- * stale. 204, and the session cookies are cleared.
+ * stale. 200 with what is kept (server-framework 1f0c3490's `{"retained": {eraser: due}}`; lite keeps
+ * nothing, so it is always empty), and the session cookies are cleared.
  */
 export async function DELETE(request: NextRequest): Promise<NextResponse> {
   try {
@@ -74,7 +75,7 @@ export async function DELETE(request: NextRequest): Promise<NextResponse> {
       prisma.prompterPreference.deleteMany(mine),
       prisma.user.delete({ where: { id: user.id } }),
     ]);
-    const response = new NextResponse(null, { status: 204 });
+    const response = NextResponse.json({ retained: {} });
     clearSessionCookies(response);
     return response;
   } catch (error) {

@@ -475,6 +475,7 @@ class RecordingManager(AbstractBLLManager[RecordingModel], RouterMixin):
             base64.b64encode(content).decode(),
             f"take.{_extension_for(recording.mime_type)}",
             body.language,
+            requester_id=_user_id(self),
         )
         self.keep(id, transcript=timed["text"], caption_segments=timed["segments"])
         return CaptionsResult(transcript=timed["text"], segments=len(timed["segments"]))
@@ -557,7 +558,7 @@ class TeleprompterManager(AbstractBLLManager[Any], RouterMixin):
     )
     async def ai_route(self, body: AiRequest) -> AiResult:
         require_feature(_user_id(self), self.model_registry, AI_WRITER)
-        answer = await _ai().chat(ai_messages(body), None, None, None, _user_id(self))
+        answer = await _ai().chat(ai_messages(body), requester_id=_user_id(self))
         content = str((answer.get("message") or {}).get("content") or "").strip()
         if not content:
             raise HTTPException(status_code=502, detail="The writer returned nothing; try again")
@@ -581,7 +582,12 @@ class TeleprompterManager(AbstractBLLManager[Any], RouterMixin):
         clip = await capped_body(request, MAX_CLIP_BYTES, CLIP_SIZE_RULE)
         if not clip:
             raise HTTPException(status_code=413, detail=CLIP_SIZE_RULE)
-        heard = await _ai().transcribe(base64.b64encode(clip).decode(), f"clip.{_extension_for(mime_type)}", language)
+        heard = await _ai().transcribe(
+            base64.b64encode(clip).decode(),
+            f"clip.{_extension_for(mime_type)}",
+            language,
+            requester_id=_user_id(self),
+        )
         return Transcription(text=str(heard.get("text", "")))
 
 

@@ -153,7 +153,7 @@ test.describe('the shared contract', () => {
     const array = await call(ada.page, 'POST', '/v1/script', ['not', 'a', 'record']);
     expect(array.status()).toBe(422);
     expect(await array.json()).toEqual({
-      detail: [{ type: 'dict_type', loc: ['body'], msg: 'Input should be a valid dictionary', input: ['not', 'a', 'record'] }],
+      detail: [{ type: 'dict_type', loc: ['body'], msg: 'Input should be a valid dictionary' }],
     });
     const empty = await ada.page.evaluate(async () => {
       const token = document.cookie.match(/(?:^|; )zx_csrf=([^;]*)/)?.[1] ?? '';
@@ -166,7 +166,7 @@ test.describe('the shared contract', () => {
     expect(empty).toEqual({
       status: 422,
       body: {
-        detail: [{ type: 'missing', loc: ['body'], msg: 'Field required', input: null, ctx: { error: 'Field required' } }],
+        detail: [{ type: 'missing', loc: ['body'], msg: 'Field required' }],
       },
     });
     await ada.context.close();

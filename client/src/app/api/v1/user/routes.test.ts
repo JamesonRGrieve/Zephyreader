@@ -168,8 +168,8 @@ describe('DELETE /api/v1/user', () => {
     const theirs = await prisma.script.create({ data: { title: 'Theirs', createdById: other.id, updatedAt } });
 
     const res = await remove(token, ifMatch);
-    expect(res.status).toBe(204);
-    expect(await res.text()).toBe('');
+    expect(res.status).toBe(200);
+    expect(await res.json()).toEqual({ retained: {} });
     expect(res.cookies.get('zx_session')).toMatchObject({ value: '', maxAge: 0 });
 
     expect(await prisma.user.findUnique({ where: { id: user.id } })).toBeNull();

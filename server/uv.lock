@@ -324,18 +324,6 @@ wheels = [
 ]
 
 [[package]]
-name = "broadcaster"
-version = "0.3.1"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "anyio" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/0f/9a/937530b4b1339f96423ef314b832aa585250c99de465a6ec1a12da03bbda/broadcaster-0.3.1.tar.gz", hash = "sha256:35d1e174a98346d184cc6558979548340e877ae841c65c7e354153a84fe675d6", size = 6945, upload-time = "2024-08-01T21:15:38.867Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/17/db/6789b924f1349739ea3a4eff0ad6877d1c4a2f844e8a15db49fd6335a532/broadcaster-0.3.1-py3-none-any.whl", hash = "sha256:433023ab6b6b4a8da9cbba95910eff52b1e767141419659be287cfd49f2a3ecb", size = 9545, upload-time = "2024-08-01T21:15:36.491Z" },
-]
-
-[[package]]
 name = "certifi"
 version = "2026.10.23"
 source = { registry = "https://pypi.org/simple" }
@@ -907,11 +895,11 @@ wheels = [
 
 [[package]]
 name = "graphql-core"
-version = "3.3.1"
+version = "3.3.2"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/a4/91/223fbace7c8648690d7fb77855e29bd248c9ed1e0833ed3002ab29bc1441/graphql_core-3.3.1.tar.gz", hash = "sha256:8d9b6f95fb66b58b260904cf9e191f422782620533ec8fa0c96ab941b6659a2a", size = 751402, upload-time = "2026-10-25T09:34:09.764Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/0d/11/511b9487dd338a9cd98a8040a1f20feaa99b2f2e4921c049cb9cbbff2870/graphql_core-3.3.2.tar.gz", hash = "sha256:15d6eee7d4364fbc202833bc6bd0d504004d8ae7c0aaf620fa884d8e437622f2", size = 794346, upload-time = "2026-11-06T21:41:54.017Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/57/0e/e51b006267e7fa785abf5d1f86a7d60b84f7f893e3ba4fe23df9be2000cf/graphql_core-3.3.1-py3-none-any.whl", hash = "sha256:43ebcd0d9a0662a71b1a2f6562ba863d253057ec11cbc45835b2e2683a0a3770", size = 349047, upload-time = "2026-10-25T09:34:07.725Z" },
+    { url = "https://files.pythonhosted.org/packages/9b/c0/dec5c3a96d9e47c7aaaa6a062e065e6c738d67d11a9cda15705592f45409/graphql_core-3.3.2-py3-none-any.whl", hash = "sha256:d83f49ee18d2db89fb575dab6ffefa8aa1bf5f60dff8a6781db6f63420041348", size = 366135, upload-time = "2026-11-06T21:41:52.327Z" },
 ]
 
 [[package]]
@@ -1450,32 +1438,6 @@ wheels = [
 ]
 
 [[package]]
-name = "networkx"
-version = "3.6.1"
-source = { registry = "https://pypi.org/simple" }
-resolution-markers = [
-    "python_full_version < '3.12'",
-]
-sdist = { url = "https://files.pythonhosted.org/packages/6a/51/63fe664f3908c97be9d2e4f1158eb633317598cfa6e1fc14af5383f17512/networkx-3.6.1.tar.gz", hash = "sha256:26b7c357accc0c8cde558ad486283728b65b6a95d85ee1cd66bafab4c8168509", size = 2517025, upload-time = "2025-12-08T17:02:39.908Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/9e/c9/b2622292ea83fbb4ec318f5b9ab867d0a28ab43c5717bb85b0a5f6b3b0a4/networkx-3.6.1-py3-none-any.whl", hash = "sha256:d47fbf302e7d9cbbb9e2555a0d267983d2aa476bac30e90dfbe5669bd57f3762", size = 2068504, upload-time = "2025-12-08T17:02:38.159Z" },
-]
-
-[[package]]
-name = "networkx"
-version = "3.7"
-source = { registry = "https://pypi.org/simple" }
-resolution-markers = [
-    "python_full_version >= '3.15'",
-    "python_full_version == '3.14.*'",
-    "python_full_version >= '3.12' and python_full_version < '3.14'",
-]
-sdist = { url = "https://files.pythonhosted.org/packages/dc/76/3af777226b63a5e64a6b36b1ec5855c14e2b94a37096d4760e595fc43511/networkx-3.7.tar.gz", hash = "sha256:fd77a511bd90f39f3d016351345b52cf5319b813bdca01de3f755d3cca62e96a", size = 1866482, upload-time = "2026-09-21T16:45:16.974Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/7e/cd/fe58041e9011f307c490e3e17dd48cc516448f7c698a3f2d9d9d65d7e6a8/networkx-3.7-py3-none-any.whl", hash = "sha256:e3fd2c13a7814cee3746340d8d7f8598a67f16a58bf47fb7f8793fab6efca1b0", size = 2142205, upload-time = "2026-09-21T16:45:14.609Z" },
-]
-
-[[package]]
 name = "numpy"
 version = "2.4.6"
 source = { registry = "https://pypi.org/simple" }
@@ -1645,15 +1607,6 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/19/14/cf3a6b6448849656e1e5f4e2101f3988dc6789724050096aba1bc5ccf592/opentelemetry_api-1.45.2.tar.gz", hash = "sha256:d7b0008e21e5fd61cbe7a7f34ca3b6905a78ab677d9bc395e299359c75cda6b4", size = 73277, upload-time = "2026-10-29T17:29:37.888Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/a9/2d/610db864d7513158cebb8f36cc88e67e73bd6c7aa1905ef18d89e1281c81/opentelemetry_api-1.45.2-py3-none-any.whl", hash = "sha256:2cbd737377e710ee740d261c94e93fa0f08e6d037c18f17513cc0a2d94479a34", size = 60335, upload-time = "2026-10-29T17:29:06.955Z" },
-]
-
-[[package]]
-name = "ordered-set"
-version = "4.1.0"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/4c/ca/bfac8bc689799bcca4157e0e0ced07e70ce125193fc2e166d2e685b7e2fe/ordered-set-4.1.0.tar.gz", hash = "sha256:694a8e44c87657c59292ede72891eb91d34131f6531463aab3009191c77364a8", size = 12826, upload-time = "2022-01-26T14:38:56.6Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/33/55/af02708f230eb77084a299d7b08175cff006dea4f2721074b92cdb0296c0/ordered_set-4.1.0-py3-none-any.whl", hash = "sha256:046e1132c71fcf3330438a539928932caf51ddbc582496833e23de611de14562", size = 7634, upload-time = "2022-01-26T14:38:48.677Z" },
 ]
 
 [[package]]
@@ -2150,15 +2103,6 @@ wheels = [
 ]
 
 [[package]]
-name = "resolvelib"
-version = "1.2.1"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/1d/14/4669927e06631070edb968c78fdb6ce8992e27c9ab2cde4b3993e22ac7af/resolvelib-1.2.1.tar.gz", hash = "sha256:7d08a2022f6e16ce405d60b68c390f054efcfd0477d4b9bd019cc941c28fad1c", size = 24575, upload-time = "2025-10-11T01:07:44.582Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/e2/23/c941a0d0353681ca138489983c4309e0f5095dfd902e1357004f2357ddf2/resolvelib-1.2.1-py3-none-any.whl", hash = "sha256:fb06b66c8da04172d9e72a21d7d06186d8919e32ae5ab5cdf5b9d920be805ac2", size = 18737, upload-time = "2025-10-11T01:07:43.081Z" },
-]
-
-[[package]]
 name = "ruff"
 version = "0.17.3"
 source = { registry = "https://pypi.org/simple" }
@@ -2197,11 +2141,11 @@ wheels = [
 
 [[package]]
 name = "semver"
-version = "3.1.0"
+version = "3.2.2"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/92/f5/e1dfe8e1d91c54ce212fd93916eb01fd1c590f413be0a0978c39a97aa1bb/semver-3.1.0.tar.gz", hash = "sha256:14bc073439513d7773662a338f4db9829cf16c12b74b9568e2d2689975fbd7fc", size = 304162, upload-time = "2026-09-12T18:38:14.045Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/bd/06/bef2db55012e56fc92c0fa9dd29feb5f2af4936a0e171c54d30949ff47ce/semver-3.2.2.tar.gz", hash = "sha256:ac792a1e542488942e6f13c86a5357c32aa2563a7c5f40b05fd5ff6ef6049dc1", size = 294429, upload-time = "2026-12-16T14:05:55.538Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/be/02/bce7a1d70e9d0f6ea8623c16386138c251b5855af6cd3a11433d3fba4e66/semver-3.1.0-py3-none-any.whl", hash = "sha256:6e4998f8b4762acdfea85f9bfd5b4032e0bb50038dc04bf82011b42d5d1145c5", size = 18783, upload-time = "2026-09-12T18:38:12.457Z" },
+    { url = "https://files.pythonhosted.org/packages/6c/35/c8d60280dd7da801808b151cb31ed01a5058f835582ea097dedc51ef92c2/semver-3.2.2-py3-none-any.whl", hash = "sha256:7ae23e812c4c274ddc842d5a4283b24d0da11418c2957ffb0c29220c4c36012c", size = 20355, upload-time = "2026-12-16T14:05:54.107Z" },
 ]
 
 [[package]]
@@ -2342,12 +2286,6 @@ fastapi = [
     { name = "fastapi" },
     { name = "python-multipart" },
 ]
-
-[[package]]
-name = "stringcase"
-version = "1.2.0"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/f3/1f/1241aa3d66e8dc1612427b17885f5fcd9c9ee3079fc0d28e9a3aeeb36fa3/stringcase-1.2.0.tar.gz", hash = "sha256:48a06980661908efe8d9d34eab2b6c13aefa2163b3ced26972902e3bdfd87008", size = 2958, upload-time = "2017-08-06T01:40:57.021Z" }
 
 [[package]]
 name = "tldextract"
@@ -2495,36 +2433,37 @@ source = { editable = "../../server-framework" }
 dependencies = [
     { name = "aiosqlite" },
     { name = "alembic" },
+    { name = "anyio" },
     { name = "bcrypt" },
-    { name = "broadcaster" },
-    { name = "colorama" },
     { name = "cryptography" },
     { name = "defusedxml" },
     { name = "distro" },
     { name = "faker" },
     { name = "fastapi" },
     { name = "filelock" },
+    { name = "graphql-core" },
     { name = "greenlet" },
+    { name = "h11" },
+    { name = "httpcore" },
     { name = "httpx" },
     { name = "inflect" },
     { name = "loguru" },
-    { name = "networkx", version = "3.6.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
-    { name = "networkx", version = "3.7", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
     { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
     { name = "numpy", version = "2.5.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
-    { name = "ordered-set" },
     { name = "pydantic", extra = ["email"] },
+    { name = "pydantic-core" },
     { name = "pyjwt" },
     { name = "python-dotenv" },
+    { name = "python-multipart" },
     { name = "pyyaml" },
-    { name = "resolvelib" },
     { name = "semver" },
     { name = "sqlalchemy" },
+    { name = "starlette" },
     { name = "strawberry-graphql", extra = ["fastapi"] },
-    { name = "stringcase" },
     { name = "tldextract" },
     { name = "tomli-w" },
     { name = "toon-format" },
+    { name = "typing-extensions" },
     { name = "uvicorn" },
 ]
 
@@ -2549,6 +2488,7 @@ requires-dist = [
     { name = "aiosmtplib", marker = "extra == 'email'", specifier = ">=3.0.0" },
     { name = "aiosqlite" },
     { name = "alembic" },
+    { name = "anyio" },
     { name = "asyncpg", marker = "extra == 'postgresql'", specifier = ">=0.29.0" },
     { name = "azure-core", marker = "extra == 'cloud'", specifier = ">=1.29.0" },
     { name = "azure-storage-blob", marker = "extra == 'cloud'", specifier = ">=12.19.0" },
@@ -2559,13 +2499,12 @@ requires-dist = [
     { name = "boto3", marker = "extra == 'sms'", specifier = ">=1.26.0" },
     { name = "botocore", marker = "extra == 'cloud'", specifier = ">=1.29.0" },
     { name = "botocore", marker = "extra == 'sms'", specifier = ">=1.29.0" },
-    { name = "broadcaster" },
-    { name = "colorama" },
+    { name = "cbor2", marker = "extra == 'dev'" },
     { name = "coverage", marker = "extra == 'dev'" },
     { name = "croniter", marker = "extra == 'ai-agents'", specifier = ">=6.0.0" },
-    { name = "cryptography" },
-    { name = "cryptography", marker = "extra == 'x509-consumer'", specifier = ">=45.0.0" },
-    { name = "cryptography", marker = "extra == 'x509-provider'", specifier = ">=45.0.0" },
+    { name = "cryptography", specifier = ">=50.0.0" },
+    { name = "cryptography", marker = "extra == 'x509-consumer'", specifier = ">=50.0.0" },
+    { name = "cryptography", marker = "extra == 'x509-provider'", specifier = ">=50.0.0" },
     { name = "defusedxml" },
     { name = "defusedxml", marker = "extra == 'saml-consumer'", specifier = ">=0.7.1" },
     { name = "distro" },
@@ -2581,10 +2520,16 @@ requires-dist = [
     { name = "google-auth", marker = "extra == 'email'", specifier = ">=2.0.0" },
     { name = "google-cloud-storage", marker = "extra == 'cloud'", specifier = ">=2.10.0" },
     { name = "gql", marker = "extra == 'database'", specifier = ">=3.4.0" },
+    { name = "graphql-core", specifier = ">=3.3.2" },
     { name = "greenlet" },
     { name = "gssapi", marker = "extra == 'kerberos-consumer'", specifier = ">=1.12.0" },
+    { name = "h11", specifier = ">=0.16.0" },
+    { name = "httpcore", specifier = ">=1.0.9,<1.1" },
+    { name = "httpcore2", marker = "extra == 'crypto'", specifier = ">=2.13" },
+    { name = "httpcore2", marker = "extra == 'mcp-client'", specifier = ">=2.13" },
     { name = "httpx" },
     { name = "httpx", marker = "extra == 'email'", specifier = ">=0.27.0" },
+    { name = "httpx2", marker = "extra == 'crypto'", specifier = ">=2.13" },
     { name = "httpx2", marker = "extra == 'mcp-client'", specifier = ">=2.13" },
     { name = "hvac", marker = "extra == 'secret-vault'", specifier = ">=2.1.0" },
     { name = "icalendar", marker = "extra == 'calendar'", specifier = ">=7.3" },
@@ -2598,54 +2543,53 @@ requires-dist = [
     { name = "markdown-it-py", marker = "extra == 'book'", specifier = ">=3.0" },
     { name = "matplotlib", marker = "extra == 'math'", specifier = ">=3.7" },
     { name = "mcp", marker = "extra == 'mcp-client'", specifier = ">=2.2" },
-    { name = "mcp", marker = "extra == 'mcp-server'", specifier = ">=2.0" },
+    { name = "mcp", marker = "extra == 'mcp-server'", specifier = ">=2.2" },
     { name = "mcp-types", marker = "extra == 'mcp-client'", specifier = ">=2.2" },
     { name = "mypy", marker = "extra == 'dev'", specifier = ">=1.0" },
-    { name = "mysql-connector-python", marker = "extra == 'database'", specifier = ">=9.0.0" },
-    { name = "networkx" },
+    { name = "mysql-connector-python", marker = "extra == 'database'", specifier = ">=9.1.0" },
     { name = "numpy" },
     { name = "opentelemetry-api", marker = "extra == 'observability'", specifier = ">=1.20.0" },
-    { name = "ordered-set" },
+    { name = "packaging", marker = "extra == 'dev'" },
     { name = "prometheus-client", marker = "extra == 'observability'", specifier = ">=0.20.0" },
-    { name = "psutil", marker = "extra == 'fileio'", specifier = ">=5.9.0" },
     { name = "psutil", marker = "extra == 'local-ai'", specifier = ">=5.9.0" },
     { name = "psycopg", extras = ["binary"], marker = "extra == 'postgresql'", specifier = ">=3.2.0" },
-    { name = "psycopg2-binary", marker = "extra == 'database'", specifier = ">=2.9.0" },
-    { name = "pyasn1", marker = "extra == 'ldap-provider'", specifier = ">=0.6.1" },
-    { name = "pydantic", extras = ["email"], specifier = ">=2.0" },
-    { name = "pyjwt" },
-    { name = "pymongo", marker = "extra == 'database'", specifier = ">=4.0.0" },
+    { name = "psycopg2-binary", marker = "extra == 'database'", specifier = ">=2.9.12" },
+    { name = "pyasn1", marker = "extra == 'ldap-provider'", specifier = ">=0.6.5" },
+    { name = "pydantic", extras = ["email"], specifier = ">=2.14.2" },
+    { name = "pydantic-core" },
+    { name = "pyjwt", specifier = ">=2.15.0" },
+    { name = "pymongo", marker = "extra == 'database'", specifier = ">=4.18.3" },
     { name = "pyodbc", marker = "extra == 'database'", specifier = ">=5.0.0" },
     { name = "pyotp", marker = "extra == 'auth-mfa'", specifier = ">=2.8.0" },
     { name = "pyrad", marker = "extra == 'radius-consumer'", specifier = ">=2.5.4" },
     { name = "pyrad", marker = "extra == 'radius-provider'", specifier = ">=2.5.4" },
-    { name = "pysaml2", marker = "extra == 'saml-consumer'", specifier = ">=7.5.5,<8" },
+    { name = "pysaml2", marker = "extra == 'saml-consumer'", specifier = ">=7.5.5" },
     { name = "pysaml2", marker = "extra == 'saml-provider'", specifier = ">=7.5.5" },
-    { name = "pytest", marker = "extra == 'dev'" },
+    { name = "pytest", marker = "extra == 'dev'", specifier = ">=9.2.0" },
     { name = "pytest-asyncio", marker = "extra == 'dev'" },
     { name = "pytest-cov", marker = "extra == 'dev'" },
     { name = "pytest-dependency", marker = "extra == 'dev'" },
     { name = "pytest-order", marker = "extra == 'dev'" },
     { name = "pytest-xdist", marker = "extra == 'dev'" },
-    { name = "python-dotenv" },
+    { name = "python-dotenv", specifier = ">=1.2.2" },
+    { name = "python-multipart", specifier = ">=0.0.31" },
     { name = "pyyaml" },
     { name = "qrcode", extras = ["pil"], marker = "extra == 'auth-mfa'", specifier = ">=7.4.0" },
-    { name = "redis", marker = "extra == 'cache'", specifier = ">=4.2.0" },
-    { name = "redis", marker = "extra == 'database-memory'", specifier = ">=4.2.0" },
-    { name = "requests", marker = "extra == 'database'", specifier = ">=2.28.0" },
-    { name = "requests", marker = "extra == 'email'", specifier = ">=2.28.0" },
+    { name = "redis", marker = "extra == 'cache'", specifier = ">=4.5.4" },
+    { name = "redis", marker = "extra == 'database-memory'", specifier = ">=4.5.4" },
+    { name = "requests", marker = "extra == 'database'", specifier = ">=2.33.0" },
     { name = "requests-toolbelt", marker = "extra == 'database'", specifier = ">=1.0.0" },
-    { name = "resolvelib" },
     { name = "rollbar", marker = "extra == 'observability'", specifier = ">=1.0.0" },
     { name = "ruff", marker = "extra == 'dev'" },
-    { name = "semver" },
+    { name = "semver", specifier = ">=3.1.3" },
     { name = "sendgrid", marker = "extra == 'email'", specifier = ">=6.10.0" },
-    { name = "sentry-sdk", marker = "extra == 'observability'", specifier = ">=2.0.0" },
+    { name = "sentry-sdk", marker = "extra == 'observability'", specifier = ">=3.0.0" },
+    { name = "setuptools", marker = "extra == 'dev'" },
     { name = "solana", marker = "extra == 'crypto'", specifier = ">=0.40" },
     { name = "solders", marker = "extra == 'crypto'", specifier = ">=0.29" },
     { name = "sqlalchemy", specifier = ">=2.0" },
-    { name = "strawberry-graphql", extras = ["fastapi"] },
-    { name = "stringcase" },
+    { name = "starlette", specifier = ">=1.3.1" },
+    { name = "strawberry-graphql", extras = ["fastapi"], specifier = ">=0.327.2" },
     { name = "sympy", marker = "extra == 'math'", specifier = ">=1.12" },
     { name = "tldextract" },
     { name = "tomli-w" },
@@ -2653,9 +2597,10 @@ requires-dist = [
     { name = "torch", marker = "extra == 'local-ai-torch'", specifier = ">=2.13.0" },
     { name = "transformers", marker = "extra == 'local-ai-torch'", specifier = ">=5.15.1" },
     { name = "twilio", marker = "extra == 'sms'", specifier = ">=9.0.0" },
+    { name = "typing-extensions" },
     { name = "uvicorn" },
     { name = "vobject", marker = "extra == 'contacts'", specifier = ">=0.9.9" },
-    { name = "web3", marker = "extra == 'crypto'", specifier = ">=7.0" },
+    { name = "web3", marker = "extra == 'crypto'", specifier = ">=7.15" },
     { name = "webauthn", marker = "extra == 'webauthn-consumer'", specifier = ">=3.0.1" },
     { name = "zephyrex", extras = ["acl-rbac"], marker = "extra == 'all'" },
     { name = "zephyrex", extras = ["agreements"], marker = "extra == 'all'" },
@@ -2665,9 +2610,11 @@ requires-dist = [
     { name = "zephyrex", extras = ["ai-memories"], marker = "extra == 'all'" },
     { name = "zephyrex", extras = ["ai-prompts"], marker = "extra == 'all'" },
     { name = "zephyrex", extras = ["ai-tuning"], marker = "extra == 'all'" },
+    { name = "zephyrex", extras = ["attachments"], marker = "extra == 'all'" },
     { name = "zephyrex", extras = ["audit-retention"], marker = "extra == 'all'" },
     { name = "zephyrex", extras = ["auth-api-keys"], marker = "extra == 'all'" },
     { name = "zephyrex", extras = ["auth-device-pairing"], marker = "extra == 'all'" },
+    { name = "zephyrex", extras = ["auth-email-verification"], marker = "extra == 'all'" },
     { name = "zephyrex", extras = ["auth-invitations"], marker = "extra == 'all'" },
     { name = "zephyrex", extras = ["auth-lockout"], marker = "extra == 'all'" },
     { name = "zephyrex", extras = ["auth-magic-link"], marker = "extra == 'all'" },
@@ -2695,9 +2642,9 @@ requires-dist = [
     { name = "zephyrex", extras = ["email"], marker = "extra == 'all'" },
     { name = "zephyrex", extras = ["entitlements"], marker = "extra == 'all'" },
     { name = "zephyrex", extras = ["erp"], marker = "extra == 'all'" },
+    { name = "zephyrex", extras = ["external-vtt"], marker = "extra == 'all'" },
     { name = "zephyrex", extras = ["fdm-sla-printing"], marker = "extra == 'all'" },
     { name = "zephyrex", extras = ["federation"], marker = "extra == 'all'" },
-    { name = "zephyrex", extras = ["fileio"], marker = "extra == 'all'" },
     { name = "zephyrex", extras = ["forward-auth-consumer"], marker = "extra == 'all'" },
     { name = "zephyrex", extras = ["forward-auth-provider"], marker = "extra == 'all'" },
     { name = "zephyrex", extras = ["genealogy"], marker = "extra == 'all'" },
@@ -2727,12 +2674,14 @@ requires-dist = [
     { name = "zephyrex", extras = ["oauth-provider"], marker = "extra == 'all'" },
     { name = "zephyrex", extras = ["observability"], marker = "extra == 'all'" },
     { name = "zephyrex", extras = ["payment"], marker = "extra == 'all'" },
+    { name = "zephyrex", extras = ["postgresql"], marker = "extra == 'all'" },
     { name = "zephyrex", extras = ["privacy"], marker = "extra == 'all'" },
     { name = "zephyrex", extras = ["proxy-auth-consumer"], marker = "extra == 'all'" },
     { name = "zephyrex", extras = ["proxy-auth-provider"], marker = "extra == 'all'" },
     { name = "zephyrex", extras = ["quota"], marker = "extra == 'all'" },
     { name = "zephyrex", extras = ["radius-consumer"], marker = "extra == 'all'" },
     { name = "zephyrex", extras = ["radius-provider"], marker = "extra == 'all'" },
+    { name = "zephyrex", extras = ["rooms"], marker = "extra == 'all'" },
     { name = "zephyrex", extras = ["rota"], marker = "extra == 'all'" },
     { name = "zephyrex", extras = ["saml-consumer"], marker = "extra == 'all'" },
     { name = "zephyrex", extras = ["saml-provider"], marker = "extra == 'all'" },
@@ -2751,4 +2700,4 @@ requires-dist = [
     { name = "zephyrex", extras = ["x509-consumer"], marker = "extra == 'all'" },
     { name = "zephyrex", extras = ["x509-provider"], marker = "extra == 'all'" },
 ]
-provides-extras = ["cache", "mcp-server", "postgresql", "acl-rbac", "agreements", "ai", "ai-agents", "ai-chains", "ai-memories", "ai-prompts", "ai-tuning", "audit-retention", "auth-api-keys", "auth-device-pairing", "auth-invitations", "auth-lockout", "auth-magic-link", "auth-marketplace", "auth-merge", "auth-mfa", "auth-notifications", "auth-privacy", "auth-recovery-questions", "auth-session", "automotive", "backup-restore", "billing", "book", "cad", "calendar", "cloud", "contacts", "conversations", "crypto", "database", "database-memory", "ecommerce", "email", "entitlements", "erp", "fdm-sla-printing", "federation", "fileio", "forward-auth-consumer", "forward-auth-provider", "genealogy", "gifts", "health", "kerberos-consumer", "kerberos-provider", "ldap-consumer", "ldap-provider", "live-sync", "local-ai", "local-ai-gguf", "local-ai-torch", "maps", "math", "mcp-client", "media", "messaging", "meta-labels", "meta-logging", "meta-sdk-py", "meta-sdk-rs", "meta-sdk-ts", "metadata", "oauth-consumer", "oauth-provider", "observability", "payment", "privacy", "proxy-auth-consumer", "proxy-auth-provider", "quota", "radius-consumer", "radius-provider", "rota", "saml-consumer", "saml-provider", "scim-consumer", "scim-provider", "secret-vault", "sms", "social", "source", "wearable", "webauthn-consumer", "webauthn-provider", "webhooks", "websearch", "wiki", "x509-consumer", "x509-provider", "all", "dev"]
+provides-extras = ["cache", "mcp-server", "postgresql", "acl-rbac", "agreements", "ai", "ai-agents", "ai-chains", "ai-memories", "ai-prompts", "ai-tuning", "attachments", "audit-retention", "auth-api-keys", "auth-device-pairing", "auth-email-verification", "auth-invitations", "auth-lockout", "auth-magic-link", "auth-marketplace", "auth-merge", "auth-mfa", "auth-notifications", "auth-privacy", "auth-recovery-questions", "auth-session", "automotive", "backup-restore", "billing", "book", "cad", "calendar", "cloud", "contacts", "conversations", "crypto", "database", "database-memory", "ecommerce", "email", "entitlements", "erp", "external-vtt", "fdm-sla-printing", "federation", "forward-auth-consumer", "forward-auth-provider", "genealogy", "gifts", "health", "kerberos-consumer", "kerberos-provider", "ldap-consumer", "ldap-provider", "live-sync", "local-ai", "local-ai-gguf", "local-ai-torch", "maps", "math", "mcp-client", "media", "messaging", "meta-labels", "meta-logging", "meta-sdk-py", "meta-sdk-rs", "meta-sdk-ts", "metadata", "oauth-consumer", "oauth-provider", "observability", "payment", "privacy", "proxy-auth-consumer", "proxy-auth-provider", "quota", "radius-consumer", "radius-provider", "rooms", "rota", "saml-consumer", "saml-provider", "scim-consumer", "scim-provider", "secret-vault", "sms", "social", "source", "wearable", "webauthn-consumer", "webauthn-provider", "webhooks", "websearch", "wiki", "x509-consumer", "x509-provider", "all", "dev"]

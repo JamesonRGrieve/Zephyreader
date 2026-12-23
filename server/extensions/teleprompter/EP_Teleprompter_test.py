@@ -407,8 +407,14 @@ class TestAccountDeletion:
 def _purge(registry: Any) -> Any:
     """The daily purge the app runs, as the privacy extension starts it."""
     from zephyrex.extensions.privacy.EXT_Privacy import EXT_Privacy
+    from zephyrex.extensions.privacy.Purge import PurgeService
 
-    [purge] = EXT_Privacy.register_services(model_registry=registry, requester_id=env("ROOT_ID"))
+    # Beside the purge it starts the run of erasures that retention kept back (server-framework 1f0c3490).
+    [purge] = [
+        service
+        for service in EXT_Privacy.register_services(model_registry=registry, requester_id=env("ROOT_ID"))
+        if isinstance(service, PurgeService)
+    ]
     assert purge.retention == timedelta(days=30)
     return purge
 

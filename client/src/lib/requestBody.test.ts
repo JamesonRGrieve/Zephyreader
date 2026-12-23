@@ -41,20 +41,15 @@ describe('readJsonObject', () => {
   it('refuses a missing body with the framework 422 list, as the real server answers it', async () => {
     const error = await refusal(readJsonObject(new Request('http://localhost', { method: 'POST', body: '' })));
     expect(error.status).toBe(422);
-    expect(error.detail).toEqual([
-      { type: 'missing', loc: ['body'], msg: 'Field required', input: null, ctx: { error: 'Field required' } },
-    ]);
+    expect(error.detail).toEqual([{ type: 'missing', loc: ['body'], msg: 'Field required' }]);
   });
 
   it('refuses JSON that is not an object with the framework 422 list', async () => {
-    for (const [body, input] of [
-      ['[1]', [1]],
-      ['null', null],
-      ['"text"', 'text'],
-    ] as const) {
+    for (const body of ['[1]', 'null', '"text"']) {
       const error = await refusal(readJsonObject(new Request('http://localhost', { method: 'POST', body })));
       expect(error.status).toBe(422);
-      expect(error.detail).toEqual([{ type: 'dict_type', loc: ['body'], msg: 'Input should be a valid dictionary', input }]);
+      // Never the value sent back (server-framework d5afe382).
+      expect(error.detail).toEqual([{ type: 'dict_type', loc: ['body'], msg: 'Input should be a valid dictionary' }]);
     }
   });
 

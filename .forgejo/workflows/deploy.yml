@@ -22,13 +22,13 @@ jobs:
     # label. `deploy` is prod-forgejo-runner-backup, the one runner allowed to deploy
     # (operator, 2026-11-24) and the only one with SSH to the PUB_SITES guests.
     runs-on: deploy
-    uses: Zephyrex/deploy-actions/.forgejo/workflows/deploy.yml@v1.0.0
+    uses: Zephyrex/deploy-actions/.forgejo/workflows/deploy.yml@v1.0.1
     with:
       app: zephyreader
       deploy_host: ${{ vars.ZEPHYREADER_DEPLOY_HOST }}
       deploy_user: ${{ vars.ZEPHYREADER_DEPLOY_USER }}
       known_hosts: ${{ vars.ZEPHYREADER_DEPLOY_KNOWN_HOSTS }}
-      actions_ref: v1.0.0
+      actions_ref: v1.0.1
     secrets:
       deploy_key: ${{ secrets.ZEPHYREADER_DEPLOY_KEY }}
       actions_key: ${{ secrets.DEPLOY_ACTIONS_KEY }}

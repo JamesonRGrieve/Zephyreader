@@ -62,6 +62,7 @@ describe('POST /api/waitlist', { timeout: 30_000 }, () => {
       last_name: 'Lovelace',
       email: ENTRY.email,
       crm_business: 'Zephyrex',
+      cmc_business: 'Zephyrex',
       enquiry: 'Zephyreader waitlist: accounts and paid plans',
     });
   });

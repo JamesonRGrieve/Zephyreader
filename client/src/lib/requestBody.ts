@@ -40,16 +40,17 @@ async function readCapped(request: Request): Promise<string> {
 /** What server-framework answers for a body that isn't JSON at all (FastAPI's `json_invalid`, made a 400). */
 export const INVALID_JSON = 'Invalid JSON syntax in request body';
 
-/** server-framework's 422 for a missing body: FastAPI's validation list, as a probe of the real server gave it. */
+/**
+ * server-framework's 422 for a missing body: FastAPI's validation list, as a probe of the real server gave it.
+ * Like the framework's (d5afe382), an entry never echoes what was sent: type, loc and msg only.
+ */
 export function missingBody(): ApiError {
-  return new ApiError(422, [
-    { type: 'missing', loc: ['body'], msg: 'Field required', input: null, ctx: { error: 'Field required' } },
-  ]);
+  return new ApiError(422, [{ type: 'missing', loc: ['body'], msg: 'Field required' }]);
 }
 
 /** server-framework's 422 for a body that is JSON but not an object. */
-export function notAnObject(input: unknown): ApiError {
-  return new ApiError(422, [{ type: 'dict_type', loc: ['body'], msg: 'Input should be a valid dictionary', input }]);
+export function notAnObject(): ApiError {
+  return new ApiError(422, [{ type: 'dict_type', loc: ['body'], msg: 'Input should be a valid dictionary' }]);
 }
 
 /**
@@ -65,7 +66,7 @@ export async function readJsonObject(request: Request): Promise<object> {
   } catch {
     throw new ApiError(400, INVALID_JSON);
   }
-  if (typeof body !== 'object' || body === null || Array.isArray(body)) throw notAnObject(body);
+  if (typeof body !== 'object' || body === null || Array.isArray(body)) throw notAnObject();
   return body;
 }
 
