@@ -136,7 +136,9 @@ test.describe('the shared contract', () => {
     await ada.context.close();
   });
 
-  test('a body that is not JSON, not an object, or missing is answered as the framework does, on both back ends', async ({ browser }, testInfo) => {
+  test('a body that is not JSON, not an object, or missing is answered as the framework does, on both back ends', async ({
+    browser,
+  }, testInfo) => {
     const ada = await signedInPerson(browser, testInfo);
     // Sent raw from the page: `call` would encode it as JSON.
     const answer = await ada.page.evaluate(async () => {

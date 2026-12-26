@@ -8,10 +8,7 @@ import { NextResponse } from 'next/server';
  * validation errors (a missing body, a body that isn't an object), and the structured 402 bodies.
  */
 export type ErrorDetail =
-  | string
-  | { message: string; code?: string; errors?: unknown[] }
-  | Record<string, unknown>
-  | Record<string, unknown>[];
+  string | { message: string; code?: string; errors?: unknown[] } | Record<string, unknown> | Record<string, unknown>[];
 
 /** An error whose status and `detail` are safe to show the client. */
 export class ApiError extends Error {
