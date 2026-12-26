@@ -22,7 +22,9 @@ test('the remote starts and pauses the display, and a second display follows', a
 
   const remote = await person.context.newPage();
   await remote.goto(`/remote?script=${script.id}`);
-  await expect(remote.getByText('Remote test')).toBeVisible();
+  // The title in the remote's live panel, which shows only once the display's state has arrived
+  // (the page also names the script in its "Driving …" line, from the script list).
+  await expect(remote.locator('[aria-live="polite"]').getByText('Remote test', { exact: true })).toBeVisible();
 
   await remote.getByRole('button', { name: 'Start', exact: true }).click();
   await expect(display.getByRole('button', { name: 'Pause', exact: true })).toBeVisible();

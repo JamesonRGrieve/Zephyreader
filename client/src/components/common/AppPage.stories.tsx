@@ -1,14 +1,25 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import type { Meta, StoryObj } from '@storybook/nextjs';
 import { expect, within } from 'storybook/test';
+import { ZephyrexProvider } from 'zephyrex';
 import { SidebarProvider } from 'zephyrex/ui/sidebar';
+import config from '~/zephyrex.config';
 import { AppPage } from './AppPage';
 
+/** The providers an app page renders inside, as in AppPage.test.tsx: the framework header reads the app's config. */
 const meta: Meta<typeof AppPage> = {
   title: 'Common/App page',
   component: AppPage,
   tags: ['autodocs'],
-  decorators: [(Story) => <SidebarProvider>{Story()}</SidebarProvider>],
+  decorators: [
+    (Story) => (
+      <ZephyrexProvider config={config}>
+        <SidebarProvider>
+          <Story />
+        </SidebarProvider>
+      </ZephyrexProvider>
+    ),
+  ],
   args: { title: 'Your scripts', children: <h1>Your scripts</h1> },
 };
 export default meta;

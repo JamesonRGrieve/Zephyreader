@@ -45,9 +45,20 @@ for (const theme of ['light', 'dark'] as const) {
       '/user/manage',
     ];
     test.setTimeout(SIGN_IN_MS + (appPages.length + 1) * PER_PAGE_MS);
+    // The prompter and a remote driving a script hold the live channel's event stream open, so the
+    // network is never idle there: those pages are checked once they show they are ready instead
+    // (the prompter's Start, the remote's live panel past "Connecting…"). Every other page waits
+    // for network idle.
+    const live: Record<string, () => Promise<void>> = {
+      [`/present/${script.id}`]: () => expect(page.getByRole('button', { name: 'Start', exact: true })).toBeVisible(),
+      [`/remote?script=${script.id}`]: async () => {
+        await expect(page.locator('[aria-live="polite"]')).toBeVisible();
+        await expect(page.getByText('Connecting…')).toHaveCount(0);
+      },
+    };
     for (const path of appPages) {
       await page.goto(path);
-      await page.waitForLoadState('networkidle');
+      await (live[path] ?? (() => page.waitForLoadState('networkidle')))();
       expect(await violations(page, theme), path).toEqual([]);
     }
     await context.close();
